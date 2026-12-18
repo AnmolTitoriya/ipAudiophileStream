@@ -4,6 +4,7 @@
 
 A native Android music player with a classic touch-wheel design: a wheel, a 3D Album Flow carousel, a split-screen menu and a Now Playing screen.
 It plays the audio files stored on the phone (any format Android can decode), works fully offline, and has no ads, accounts or tracking.
+It can also show and control what another music app (Spotify, YouTube Music and others) is playing, from the same wheel. That part needs no key or sign-in.
 
 Developed by **Anmol Titoriya**
 
@@ -26,9 +27,55 @@ UX/UI by **Shivangi Rawat**
 - **Split-screen menu** - the right pane shows drifting, dissolving album art, or an info panel for settings. Pages and panes dissolve into each other.
 - **Now Playing** - cover with reflection, title / artist / album, queue position, progress bar. The wheel changes the volume;
   the center button cycles seek bar -> shuffle (off / songs / albums) -> 5-star rating, and returns to the progress bar after 3 seconds.
+- **Streaming Apps** - open Streaming Apps on the main menu and turn on Streaming Mode. The wheel then shows the song another music app is playing and sends play, pause, next and previous to it. Search and Play lets you type a song or artist and pick which installed app should play it. Android asks you once to allow notification access, which the app uses only to see the current song.
 - **Background playback** - media notification and lock-screen controls.
-- **Customisation** - device, wheel, center-button and button-text colors (any color, HSV sliders, presets), grainy metallic texture and
+- **Customisation** - stickers, device, wheel, center-button and button-text colors (any color, HSV sliders, presets), grainy metallic texture and
   shadow strength for the device / wheel / center button, light or dark screen, repeat, volume mode (app / system), touch screen on/off.
+
+## Prerequisites
+
+Check this list first. You only need the parts for what you want to do.
+
+**To install and play your music**
+- An Android phone with Android 8.0 or newer.
+- Music files stored on the phone (MP3, AAC/M4A, FLAC, OGG, Opus, WAV and other formats Android can decode). Streaming-only music is not in the library.
+- Permission to install an APK from outside the Play Store (you allow it once).
+- You will be asked to allow access to your music and to show notifications. Both are needed.
+
+**To control Spotify, YouTube Music or another music app from the wheel (Streaming Mode)**
+- That music app installed and signed in on the same phone, with a song playing or ready to play. A Premium or paid plan is whatever that app itself needs.
+- Android notification access switched on for ipAudiophile Stream (the app takes you there). On some phones you first have to allow restricted settings, see the table below.
+- No key, no sign-in and no internet permission for this app.
+
+**To build the app yourself**
+- JDK 17 (not 8, 11 or 21).
+- Android SDK Platform 36, Build-Tools 35.0.0 and Platform-Tools. Android Studio installs these for you.
+- Git (optional, you can download a ZIP instead).
+- About 6 GB of free disk space, 4 GB or more of RAM, and internet for the first build.
+- A phone with USB debugging on if you want to install with `adb`. Otherwise copy the APK to the phone.
+- Windows 10 or 11, macOS or Linux.
+
+## Install on your phone (no coding needed)
+
+1. Get `app-release.apk`: download it from this repository's **Releases** page if the owner has published one, or build it with the steps further down.
+2. Copy it to the phone (USB cable, Google Drive, email to yourself).
+3. Tap the file. If Android blocks it, tap **Settings**, switch on **Allow from this source**, go back and tap **Install**. If Play Protect warns about an unknown app, choose **Install anyway** only when you trust where the file came from.
+4. Open **ipAudiophile Stream**. Follow the short guide, then tap **Allow** when it asks for access to your music and for notifications. Without the music permission the library is empty.
+5. To control Spotify or another music app: main menu, **Streaming Apps**, **Streaming Mode**, **Continue**. Android opens the notification access screen. Switch **ipAudiophile Stream** on, confirm the warning, and go back. Start a song in the other app and it appears in Now Playing.
+6. To start a song from the wheel: **Streaming Apps**, **Search and Play**, type with the wheel, pick the app.
+
+Spotify and YouTube Music must be installed and signed in on the phone. Streaming Mode needs no key and no account with us.
+
+### If something does not work
+
+| Problem | Fix |
+| --- | --- |
+| Library is empty | Allow the music permission: Android Settings, Apps, ipAudiophile Stream, Permissions, Music and audio. |
+| No songs for an album or no cover | The file has no embedded artwork. Android shows a thumbnail only if it has one. |
+| Streaming Mode says "Allow access" | Turn on notification access for ipAudiophile Stream in Android Settings, Notifications, Device and app notifications. On some phones the switch is greyed out: open the app's info page, tap the three dots and choose **Allow restricted settings**, then try again. |
+| Another app's song does not show | Start playing in that app first. Some apps hide the current song when the phone is locked. |
+| Music stops when the screen is off | Allow notifications, and set battery use for the app to **Unrestricted**. |
+| Controls do nothing in another app | That app must be running and playing. Open it once, press play there, then use the wheel. |
 
 ## Tech stack
 
@@ -125,20 +172,24 @@ Back the keystore up. `*.jks`, `*.keystore` and `keystore.properties` are git-ig
 | `POST_NOTIFICATIONS` | media playback notification |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `WAKE_LOCK` | keep playing with the screen off |
 
-The app has no internet permission and sends nothing anywhere. See `store/privacy-policy.md`.
+Streaming Mode uses Android's notification access (switched on by you in system settings) only to read the title, artist and artwork of the song another app is playing. It never reads messages. The app has no internet permission and sends nothing anywhere. See `store/privacy-policy.md`.
 
 ## Project layout
 
 ```
-app/src/main/java/com/ipaudio/player/
+app/src/main/java/com/ipaudiophile/stream/
   MainActivity.kt      activity, permission request, back handling
   PodState.kt          all app state: library, playback mirror, navigation pages, settings, colors, guide
   Ui.kt                screens: list / split pane, search, now playing, guide, color picker, sliders, title bar
-  CoverFlow3D.kt       Album Flow - perspective projection of each cover
+  CoverFlow3D.kt       Album Flow, perspective projection of each cover
   Wheel.kt             wheel drawing, gestures, click sound, logo
-  Metal.kt             procedural grainy-metal texture
+  Metal.kt, Textures.kt   procedural grainy-metal texture and surface textures
+  Stickers.kt          sticker decorations (Settings > Stickers)
   Library.kt           MediaStore queries, album art loading and cache
   PlaybackService.kt   Media3 session service (ExoPlayer)
+  StreamApps.kt        finds installed music apps for Streaming Apps
+  StreamMonitor.kt     notification listener that reads another app's now-playing and sends transport commands
+  AppIcons.kt          logos for the streaming apps
 app/src/main/res/
   font/                Arimo Regular / Medium / Bold
   raw/wheel_click.wav  the wheel click (generated sound)
@@ -154,12 +205,35 @@ store/                 Google Play material: listing text, privacy policy, data-
 - Settings, colors and star ratings are stored locally in the app's private preferences.
 - The app is locked to portrait. On large screens (tablets, foldables) Android may ignore the lock and stretch the layout.
 
+## Use an AI assistant (Claude, ChatGPT, Gemini and others)
+
+Paste a prompt into any AI chat and replace the text in `[brackets]`. Never paste passwords, keystores or recovery codes.
+
+**Help me install it**
+
+    I have an Android phone ([model], Android [version]) and an APK file called app-release.apk for ipAudiophile Stream. Walk me through installing it step by step, including allowing installs from unknown sources, and wait for me after each step.
+
+**Turn on Streaming Mode**
+
+    In the Android app ipAudiophile Stream I chose Streaming Apps > Streaming Mode and it says "Allow access". Guide me through enabling notification access for it on my [phone brand and model], including the "Allow restricted settings" step if the switch is greyed out. Then help me check that it shows the song playing in Spotify.
+
+**Build it for me**
+
+    Help me build the Android app in this repository on [Windows / macOS / Linux]. I have never built an Android app. Check that I have JDK 17 and the Android SDK (platform 36, build tools 35.0.0), tell me what to install, help me create local.properties, and run gradlew assembleRelease one step at a time. When something fails I will paste the error: [paste].
+
+**Let an AI coding tool do it** (Claude Code, Cursor, Copilot and similar, run in the project folder)
+
+    Read README.md. Build the release APK with the Gradle wrapper, fix any build problem, and tell me where the APK is. Do not commit anything, do not touch or create signing files, and do not add any internet permission or tracking.
+
+**Change the app**
+
+    This is a Kotlin and Jetpack Compose Android app. State and menus are in app/src/main/java/com/ipaudiophile/stream/PodState.kt, screens in Ui.kt, the wheel in Wheel.kt, playback in PlaybackService.kt and Streaming Mode in StreamMonitor.kt. I want to [describe the change]. Make the smallest change that works, keep the existing layout, and build it to confirm it compiles.
+
 ## Licences
 
 - Arimo font - Apache License 2.0.
 - Material icons (`material-icons-extended`) - Apache License 2.0.
 - AndroidX, Jetpack Compose, Media3 - Apache License 2.0.
-- The app's own source code has no licence file yet; until one is added, all rights are reserved by the author.
 
 ## Licence
 
