@@ -1,6 +1,6 @@
 # Privacy Policy - ipAudiophile Stream
 
-Last updated: 24 November 2026
+Last updated: 18 December 2026
 
 ipAudiophile Stream ("the app") is a music player developed by Anmol Titoriya, with UX/UI by Shivangi Rawat. This policy explains what the app does with your information.
 
@@ -12,6 +12,8 @@ The app does not collect, store on a server, share or sell any personal data. It
 
 - **Audio files on your device.** The app asks for permission to read audio ("Music and audio" on Android 13 and later, "Storage" on older versions). It uses this only to list and play your songs, and to show album artwork and track details (title, artist, album, length). This information is read on your phone, is not uploaded anywhere, and is not shared.
 - **Notifications (Android 13 and later).** Used only to show the playback controls while music plays.
+- **Notification access (optional, Streaming Mode).** Only if you turn on Streaming Mode, Android asks you to give the app notification access. The app then reads the title, artist, artwork and play state of the song another music app (such as Spotify or YouTube Music) is playing, so it can show it and send play, pause and skip. It does not read your messages or other notifications, does not store this information and does not send it anywhere. You can switch it off any time in Android Settings, or by turning Streaming Mode off.
+- **Other music apps (optional).** Search and Play opens the music app you pick with the song or artist you typed. That app's own policy then applies. The app can see which music apps are installed so it can list them.
 - **Pictures you choose as stickers (optional).** If you add your own picture as a sticker, Android's file picker lets you choose it, and the app makes a small copy inside its own private storage. The app cannot see your other files or photos. The copy is never uploaded or shared, and it is deleted when you remove the sticker, use Reset Settings, clear the app's data or uninstall.
 
 ## What the app stores on your device
