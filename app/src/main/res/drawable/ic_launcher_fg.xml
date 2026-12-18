@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ipAudiophile Stream launcher icon foreground: the same wheel as ipAudioPlayer, with the centre button as a "hub" - a ring and a dot,
+  four small app nodes on the diagonals joined to it by spokes. R = 33 so it fits the 66dp adaptive-icon safe zone.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- soft shadow under the wheel -->
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M54,56m-33.4,0a33.4,33.4 0,1 1,66.8 0a33.4,33.4 0,1 1,-66.8 0" />
+
+    <!-- black wheel -->
+    <path
+        android:fillColor="#FF0B0B0C"
+        android:pathData="M54,54m-33,0a33,33 0,1 1,66 0a33,33 0,1 1,-66 0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#26FFFFFF"
+        android:strokeWidth="0.7"
+        android:pathData="M54,54m-32.6,0a32.6,32.6 0,1 1,65.2 0a32.6,32.6 0,1 1,-65.2 0" />
+
+    <!-- spokes from the hub to the four app nodes -->
+    <path android:strokeColor="#FFF3EAD7" android:strokeWidth="0.9" android:strokeLineCap="round" android:pathData="M60.2,60.2 L66.8,66.8" />
+    <path android:strokeColor="#FFF3EAD7" android:strokeWidth="0.9" android:strokeLineCap="round" android:pathData="M47.8,60.2 L41.2,66.8" />
+    <path android:strokeColor="#FFF3EAD7" android:strokeWidth="0.9" android:strokeLineCap="round" android:pathData="M60.2,47.8 L66.8,41.2" />
+    <path android:strokeColor="#FFF3EAD7" android:strokeWidth="0.9" android:strokeLineCap="round" android:pathData="M47.8,47.8 L41.2,41.2" />
+
+    <!-- hub button shadow, then the maroon hub -->
+    <path
+        android:fillColor="#59000000"
+        android:pathData="M54,54.6m-13.2,0a13.2,13.2 0,1 1,26.4 0a13.2,13.2 0,1 1,-26.4 0" />
+    <path android:pathData="M54,54m-12.4,0a12.4,12.4 0,1 1,24.8 0a12.4,12.4 0,1 1,-24.8 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#FF4F0A1D"
+                android:endY="66.4"
+                android:startColor="#FF7A1230"
+                android:startY="41.6"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+    <!-- hub core: ring and dot -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.1"
+        android:pathData="M54,54m-6.6,0a6.6,6.6 0,1 1,13.2 0a6.6,6.6 0,1 1,-13.2 0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,54m-2.4,0a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0" />
+
+    <!-- the four app nodes -->
+    <path android:fillColor="#FFF3EAD7" android:pathData="M69.4,69.4m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#FF7A1230" android:pathData="M69.4,69.4m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" />
+    <path android:fillColor="#FFF3EAD7" android:pathData="M38.6,69.4m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#FF7A1230" android:pathData="M38.6,69.4m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" />
+    <path android:fillColor="#FFF3EAD7" android:pathData="M69.4,38.6m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#FF7A1230" android:pathData="M69.4,38.6m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" />
+    <path android:fillColor="#FFF3EAD7" android:pathData="M38.6,38.6m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path android:fillColor="#FF7A1230" android:pathData="M38.6,38.6m-1.5,0a1.5,1.5 0,1 1,3 0a1.5,1.5 0,1 1,-3 0" />
+
+    <!-- "IH" where MENU would be -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M49.0,28.1 H50.8 V35.7 H49.0 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M53.0,28.1 H54.6 V35.7 H53.0 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M57.2,28.1 H58.8 V35.7 H57.2 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54.6,31.1 H57.2 V32.7 H54.6 Z" />
+
+    <!-- previous (left) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36.02,51.43 L32.58,54 L36.02,56.57 Z M32.93,51.43 L29.49,54 L32.93,56.57 Z M27.52,51.43 H28.38 V56.57 H27.52 Z" />
+    <!-- next (right) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M72.0,51.43 L75.42,54 L72.0,56.57 Z M75.07,51.43 L78.5,54 L75.07,56.57 Z M79.62,51.43 H80.48 V56.57 H79.62 Z" />
+    <!-- play / pause (bottom) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M48.85,73.53 L52.63,76.1 L48.85,78.67 Z M54.52,73.53 H55.72 V78.67 H54.52 Z M57.09,73.53 H58.29 V78.67 H57.09 Z" />
+</vector>
