@@ -77,6 +77,121 @@ Spotify and YouTube Music must be installed and signed in on the phone. Streamin
 | Music stops when the screen is off | Allow notifications, and set battery use for the app to **Unrestricted**. |
 | Controls do nothing in another app | That app must be running and playing. Open it once, press play there, then use the wheel. |
 
+## Build it on your PC and install it on your phone (step by step)
+
+This guide takes you from nothing installed to the app running on your phone. It is written for Windows 10 or 11, with notes for macOS and Linux. Allow about 30 minutes, most of it downloads. You do not need to know how to code.
+
+### Part A. Get your phone ready
+
+1. **Unlock Developer options.** On the phone open Settings, then About phone, and tap **Build number** 7 times. Enter your PIN if asked. You will see "You are now a developer".
+2. **Turn on USB debugging.** Settings, System, **Developer options**, switch on **USB debugging**. On some phones the menu is under Settings, Additional settings.
+3. **Plug the phone into the PC** with a data cable. A charge-only cable will not work. If the phone asks how to use USB, choose **File transfer**.
+4. **Allow the computer.** The phone shows "Allow USB debugging?". Tick "Always allow from this computer" (only on your own PC) and tap **Allow**.
+
+### Part B. Install the tools on your PC
+
+Open **Windows Terminal** or **PowerShell** and run these one at a time. Accept any prompts. Close and reopen the terminal when they finish so Windows finds the new tools.
+
+    winget install Microsoft.OpenJDK.17
+    winget install Git.Git
+    winget install Google.PlatformTools
+    winget install Google.AndroidStudio
+
+What each one is: Java 17 builds the app, Git downloads the code, Platform-Tools gives you `adb` (the link to your phone), and Android Studio installs the Android SDK.
+
+Check Java: run `java -version`. It must say **17**. Versions 8, 11 and 21 will not work.
+
+On macOS use Homebrew: `brew install openjdk@17 git android-platform-tools` and `brew install --cask android-studio`. On Ubuntu or Debian: `sudo apt install openjdk-17-jdk git adb`, then install Android Studio from developer.android.com/studio.
+
+### Part C. Install the Android SDK parts
+
+1. Open **Android Studio**. On the welcome screen choose **More Actions, SDK Manager** (or Tools, SDK Manager if a project is open).
+2. On **SDK Platforms**, tick **Android 16 (API 36)**.
+3. On **SDK Tools**, tick **Android SDK Build-Tools 35.0.0** and **Android SDK Platform-Tools**.
+4. Click **Apply** and wait for the download.
+5. Copy the **Android SDK Location** shown at the top. On Windows it is usually `C:\Users\YOU\AppData\Local\Android\Sdk`. You need it in Part E.
+
+### Part D. Check the phone is connected
+
+Run:
+
+    adb devices
+
+You should see a line with a serial number and the word `device`. Then you are connected.
+
+| What you see | What to do |
+| --- | --- |
+| `unauthorized` | Unlock the phone and tap **Allow** on the USB debugging popup. Run `adb devices` again. |
+| An empty list | Try another cable or USB port. Set the phone's USB mode to File transfer. Run `adb kill-server`, then `adb devices`. |
+| `adb` is not recognised | Close and reopen the terminal. If it still fails, use the full path, for example `C:\Users\YOU\AppData\Local\Android\Sdk\platform-tools\adb.exe`. |
+| Two devices listed | Unplug the other phone, or add `-s SERIALNUMBER` after `adb`. |
+
+**No cable? Use Wi-Fi (Android 11 or newer).** The phone and PC must be on the same Wi-Fi.
+
+1. On the phone, Developer options, switch on **Wireless debugging**, then tap **Pair device with pairing code**.
+2. On the PC run `adb pair IP:PORT` using the address on that pairing screen, and type the 6 digit code.
+3. Go back to the main Wireless debugging screen and run `adb connect IP:PORT` using the address shown there (it is a different port).
+
+### Part E. Download and build the app
+
+1. **Get the code.**
+
+       git clone https://github.com/AnmolTitoriya/ipAudiophileStream.git
+       cd ipAudiophileStream
+
+   No Git? On the GitHub page choose **Code, Download ZIP**, unzip it, and open a terminal in that folder.
+2. **Tell Gradle where the SDK is.** Create a file named `local.properties` in the project folder with one line, using the path from Part C. On Windows type each backslash twice and put a backslash before the colon:
+
+       sdk.dir=C\:\\Users\\YOU\\AppData\\Local\\Android\\Sdk
+
+   On macOS or Linux: `sdk.dir=/home/YOU/Android/Sdk`. If you open the folder in Android Studio, it creates this file for you.
+3. **Build the app.**
+
+       Windows:       gradlew.bat assembleRelease
+       macOS / Linux: ./gradlew assembleRelease
+
+   The first build downloads Gradle and the libraries and takes 3 to 10 minutes. It ends with `BUILD SUCCESSFUL`.
+4. **Find the file.** It is at `app/build/outputs/apk/release/app-release.apk`. Without your own signing key it is signed with a debug key, which is fine for your own phone.
+
+If the build fails, the usual causes are:
+
+| Message | Fix |
+| --- | --- |
+| `SDK location not found` | Part E step 2: create `local.properties`, or set the `ANDROID_HOME` environment variable. |
+| `Unsupported class file major version` or a Java error | You are not on Java 17. Run `java -version`. |
+| Download or timeout errors | Check your internet, then run the same command again. |
+| Strange errors after an earlier failed build | Run `gradlew.bat --stop` and build again. |
+
+### Part F. Install it on the phone
+
+With the phone connected (Part D) run:
+
+    adb install -r app/build/outputs/apk/release/app-release.apk
+
+It prints `Success`. The `-r` replaces an older copy and keeps its settings. Open the app from the launcher. If the install fails with a signature error, uninstall the old copy from the phone first (this deletes its settings).
+
+No cable at all? Copy `app-release.apk` to the phone by Google Drive or email, tap it, and allow installs from that source.
+
+### Part G. Optional: see and record the phone on your PC
+
+    winget install Genymobile.scrcpy
+    scrcpy
+
+The phone screen appears on the PC and you can use the mouse to tap it. To record a clip on the phone itself:
+
+    adb shell screenrecord /sdcard/demo.mp4
+    adb pull /sdcard/demo.mp4
+
+Press Ctrl+C to stop recording. Each clip is limited to 3 minutes.
+
+### Part H. When you are done
+
+1. Turn **USB debugging** (and Wireless debugging) off again in Developer options.
+2. Run `adb kill-server` to stop the helper program.
+3. Never share your `local.properties`, keystore or passwords.
+
+---
+
 ## Tech stack
 
 | Area | What is used |
