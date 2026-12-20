@@ -55,6 +55,30 @@ Check this list first. You only need the parts for what you want to do.
 - A phone with USB debugging on if you want to install with `adb`. Otherwise copy the APK to the phone.
 - Windows 10 or 11, macOS or Linux.
 
+## Safety: only install the official file
+
+**Never install this app, or any app, from a random APK.** Fake or "modded" copies of apps are a common way to steal passwords, bank details and accounts. A changed copy of ipAudiophile Stream could do the same.
+
+Only install ipAudiophile Stream from one of these:
+1. The **Releases** page of this GitHub repository.
+2. A copy you built yourself from this code (see the build steps below).
+
+Do **not** install a copy from a link in a comment, a direct message, Telegram or WhatsApp, a file-sharing site, or a page that says "premium unlocked", "pro" or "mod". If someone sends you a file, ask for the GitHub link instead. Report fake copies by opening an issue on this repository.
+
+**Check the file before you install it** (optional but recommended):
+- Windows: `certutil -hashfile app-release.apk SHA256` and compare with the checksum on the Release page.
+- Check who signed it with `apksigner verify --print-certs app-release.apk` (part of the Android SDK build-tools). The official release is signed with this certificate:
+
+      SHA-256: 26:25:4B:CC:0F:09:43:43:D7:B0:04:BE:0B:0C:9A:F3:AB:34:1A:F0:50:E6:50:93:9D:96:76:C1:C7:56:E2:8C
+
+  If you built the app yourself, your own signing key gives a different value, which is normal.
+
+**What the official app asks for:** access to your music files, notifications for the player controls, and (only if you switch Streaming Mode on) Android notification access to read the song another app is playing. It has no internet permission. If a copy asks for more, such as SMS, contacts, camera, location or "display over other apps", delete it.
+
+**Passwords:** enter your Spotify or Google password only on Spotify's or Google's own sign-in page, which opens in your browser. This app never asks for it. In Settings you paste only the public Client ID. Never paste a Client secret.
+
+---
+
 ## Install on your phone (no coding needed)
 
 1. Get `app-release.apk`: download it from this repository's **Releases** page if the owner has published one, or build it with the steps further down.
@@ -268,10 +292,10 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 ### Signing
 
 If `keystore.properties` is found, release builds are signed with your upload key; otherwise they fall back to the debug key (fine for your own phone, not for Play).
-Keep the keystore **outside** the repository, in `<home>/ipAudioPlayer-signing/` (or point the `KEYSTORE_PROPERTIES` environment variable at the file):
+Keep the keystore **outside** the repository, in `<home>/ipAudiophile-signing/` (or point the `KEYSTORE_PROPERTIES` environment variable at the file):
 
 ```
-storeFile=C:/Users/you/ipAudioPlayer-signing/upload-keystore.jks
+storeFile=C:/Users/you/ipAudiophile-signing/upload-keystore.jks
 storePassword=...
 keyAlias=upload
 keyPassword=...

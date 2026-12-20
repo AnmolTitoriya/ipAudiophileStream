@@ -7,9 +7,9 @@ plugins {
 }
 
 // Release signing: keystore.properties (storeFile, storePassword, keyAlias, keyPassword) lives OUTSIDE the repo.
-// Point KEYSTORE_PROPERTIES at it, or keep it in <home>/ipAudioPlayer-signing/. Without it the release build is signed with the debug key.
+// Point KEYSTORE_PROPERTIES at it, or keep it in <home>/ipAudiophile-signing/. Without it the release build is signed with the debug key.
 val keystoreProps = Properties().apply {
-    val f = file(System.getenv("KEYSTORE_PROPERTIES") ?: "${System.getProperty("user.home")}/ipAudioPlayer-signing/keystore.properties")
+    val f = file(System.getenv("KEYSTORE_PROPERTIES") ?: "${System.getProperty("user.home")}/ipAudiophile-signing/keystore.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
 

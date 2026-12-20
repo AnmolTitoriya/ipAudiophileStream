@@ -2,7 +2,7 @@
 
 ## Build
 - JDK 17, Android SDK platform 36 + build-tools 35 (Gradle downloads the rest). AGP 8.11.1, Gradle 8.13, targetSdk 36 (Play requires API 36 for new apps from 31 Aug 2026).
-- Signing: keep `keystore.properties` and `upload-keystore.jks` OUTSIDE the repo, in `<home>/ipAudioPlayer-signing/` (or set env `KEYSTORE_PROPERTIES`).
+- Signing: keep `keystore.properties` and `upload-keystore.jks` OUTSIDE the repo, in `<home>/ipAudiophile-signing/` (or set env `KEYSTORE_PROPERTIES`).
   BACK THIS FOLDER UP (cloud drive + USB). If you lose the upload key you must ask Play support to reset it.
 - Build: `gradlew bundleRelease` -> `app/build/outputs/bundle/release/app-release.aab` (upload this to Play)
   and `gradlew assembleRelease` -> `app-release.apk` (for installing on a phone).
