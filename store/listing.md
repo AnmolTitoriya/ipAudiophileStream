@@ -30,7 +30,7 @@ PERMISSIONS
 - Music and audio: to find and play the songs stored on your phone
 - Notifications: to show playback controls while music plays
 
-Developed by Anmol Titoriya. UX/UI by Shivangi Rawat.
+Developed by Anmol Titoriya.
 
 ## Pricing
 Paid app, one-time purchase of Rs 49 (India). Choose "Paid" when creating the app: a free app can never be changed to paid later.

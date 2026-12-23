@@ -8,8 +8,6 @@ It can also show and control what another music app (Spotify, YouTube Music and 
 
 Developed by **Anmol Titoriya**
 
-UX/UI by **Shivangi Rawat**
-
 - Package: `com.ipaudiophile.stream`
 - Version: 1.0.0 (versionCode 1)
 - Android 8.0 (API 26) or newer, target API 36

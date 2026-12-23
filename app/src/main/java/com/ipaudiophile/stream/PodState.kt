@@ -762,7 +762,6 @@ class PodState(app: Application) : AndroidViewModel(app) {
         "Albums" to "${songs.map { it.albumKey }.distinct().size}",
         "Version" to "1.1.0",
         "Developed by" to "Anmol Titoriya",
-        "UX/UI by" to "Shivangi Rawat",
     ), links = listOf(
         "Send feedback or ideas" to "mailto:support@ipaudiophile.in?subject=ipAudiophile%20Stream%20feedback",
         "Buy me a coffee (optional)" to "https://buymeacoffee.com/anmoltitoriya",

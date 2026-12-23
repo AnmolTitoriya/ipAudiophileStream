@@ -2,7 +2,7 @@
 
 Last updated: 18 December 2026
 
-ipAudiophile Stream ("the app") is a music player developed by Anmol Titoriya, with UX/UI by Shivangi Rawat. This policy explains what the app does with your information.
+ipAudiophile Stream ("the app") is a music player developed by Anmol Titoriya. This policy explains what the app does with your information.
 
 ## Summary
 
